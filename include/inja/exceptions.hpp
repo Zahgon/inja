@@ -19,28 +19,28 @@ struct InjaError : public std::runtime_error {
   const SourceLocation location;
 
   explicit InjaError(const std::string& type, const std::string& message)
-      : std::runtime_error("[inja.exception." + type + "] " + message), type(type), message(message), location({0, 0}) {}
+      : std::runtime_error("[inja.exception." + type + "] " + message), type(type), message(message), location({0, 0}) { __builtin_trap() /* STUB: not implemented */; }
 
   explicit InjaError(const std::string& type, const std::string& message, SourceLocation location)
       : std::runtime_error("[inja.exception." + type + "] (at " + std::to_string(location.line) + ":" + std::to_string(location.column) + ") " + message),
-        type(type), message(message), location(location) {}
+        type(type), message(message), location(location) { __builtin_trap() /* STUB: not implemented */; }
 };
 
 struct ParserError : public InjaError {
-  explicit ParserError(const std::string& message, SourceLocation location): InjaError("parser_error", message, location) {}
+  explicit ParserError(const std::string& message, SourceLocation location): InjaError("parser_error", message, location) { __builtin_trap() /* STUB: not implemented */; }
 };
 
 struct RenderError : public InjaError {
-  explicit RenderError(const std::string& message, SourceLocation location): InjaError("render_error", message, location) {}
+  explicit RenderError(const std::string& message, SourceLocation location): InjaError("render_error", message, location) { __builtin_trap() /* STUB: not implemented */; }
 };
 
 struct FileError : public InjaError {
-  explicit FileError(const std::string& message): InjaError("file_error", message) {}
-  explicit FileError(const std::string& message, SourceLocation location): InjaError("file_error", message, location) {}
+  explicit FileError(const std::string& message): InjaError("file_error", message) { __builtin_trap() /* STUB: not implemented */; }
+  explicit FileError(const std::string& message, SourceLocation location): InjaError("file_error", message, location) { __builtin_trap() /* STUB: not implemented */; }
 };
 
 struct DataError : public InjaError {
-  explicit DataError(const std::string& message, SourceLocation location): InjaError("data_error", message, location) {}
+  explicit DataError(const std::string& message, SourceLocation location): InjaError("data_error", message, location) { __builtin_trap() /* STUB: not implemented */; }
 };
 
 } // namespace inja

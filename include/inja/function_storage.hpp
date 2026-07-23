@@ -74,7 +74,7 @@ public:
   };
 
   struct FunctionData {
-    explicit FunctionData(const Operation& op, const CallbackFunction& cb = CallbackFunction {}): operation(op), callback(cb) {}
+    explicit FunctionData(const Operation& op, const CallbackFunction& cb = CallbackFunction {}): operation(op), callback(cb) { __builtin_trap() /* STUB: not implemented */; }
     const Operation operation;
     const CallbackFunction callback;
   };
@@ -117,29 +117,11 @@ private:
   };
 
 public:
-  void add_builtin(std::string_view name, int num_args, Operation op) {
-    function_storage.emplace(std::make_pair(static_cast<std::string>(name), num_args), FunctionData {op});
-  }
+  void add_builtin(std::string_view name, int num_args, Operation op) { __builtin_trap() /* STUB: not implemented */; }
 
-  void add_callback(std::string_view name, int num_args, const CallbackFunction& callback) {
-    function_storage.emplace(std::make_pair(static_cast<std::string>(name), num_args), FunctionData {Operation::Callback, callback});
-  }
+  void add_callback(std::string_view name, int num_args, const CallbackFunction& callback) { __builtin_trap() /* STUB: not implemented */; }
 
-  FunctionData find_function(std::string_view name, int num_args) const {
-    auto it = function_storage.find(std::make_pair(static_cast<std::string>(name), num_args));
-    if (it != function_storage.end()) {
-      return it->second;
-
-      // Find variadic function
-    } else if (num_args > 0) {
-      it = function_storage.find(std::make_pair(static_cast<std::string>(name), VARIADIC));
-      if (it != function_storage.end()) {
-        return it->second;
-      }
-    }
-
-    return FunctionData {Operation::None};
-  }
+  FunctionData find_function(std::string_view name, int num_args) const { __builtin_trap() /* STUB: not implemented */; }
 };
 
 } // namespace inja

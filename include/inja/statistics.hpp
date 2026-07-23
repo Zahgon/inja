@@ -9,63 +9,39 @@ namespace inja {
  * \brief A class for counting statistics on a Template.
  */
 class StatisticsVisitor : public NodeVisitor {
-  void visit(const BlockNode& node) override {
-    for (const auto& n : node.nodes) {
-      n->accept(*this);
-    }
-  }
+  void visit(const BlockNode& node) override { __builtin_trap() /* STUB: not implemented */; }
 
-  void visit(const TextNode&) override {}
-  void visit(const ExpressionNode&) override {}
-  void visit(const LiteralNode&) override {}
+  void visit(const TextNode&) override { __builtin_trap() /* STUB: not implemented */; }
+  void visit(const ExpressionNode&) override { __builtin_trap() /* STUB: not implemented */; }
+  void visit(const LiteralNode&) override { __builtin_trap() /* STUB: not implemented */; }
 
-  void visit(const DataNode&) override {
-    variable_counter += 1;
-  }
+  void visit(const DataNode&) override { __builtin_trap() /* STUB: not implemented */; }
 
-  void visit(const FunctionNode& node) override {
-    for (const auto& n : node.arguments) {
-      n->accept(*this);
-    }
-  }
+  void visit(const FunctionNode& node) override { __builtin_trap() /* STUB: not implemented */; }
 
-  void visit(const ExpressionListNode& node) override {
-    node.root->accept(*this);
-  }
+  void visit(const ExpressionListNode& node) override { __builtin_trap() /* STUB: not implemented */; }
 
-  void visit(const StatementNode&) override {}
-  void visit(const ForStatementNode&) override {}
+  void visit(const StatementNode&) override { __builtin_trap() /* STUB: not implemented */; }
+  void visit(const ForStatementNode&) override { __builtin_trap() /* STUB: not implemented */; }
 
-  void visit(const ForArrayStatementNode& node) override {
-    node.condition.accept(*this);
-    node.body.accept(*this);
-  }
+  void visit(const ForArrayStatementNode& node) override { __builtin_trap() /* STUB: not implemented */; }
 
-  void visit(const ForObjectStatementNode& node) override {
-    node.condition.accept(*this);
-    node.body.accept(*this);
-  }
+  void visit(const ForObjectStatementNode& node) override { __builtin_trap() /* STUB: not implemented */; }
 
-  void visit(const IfStatementNode& node) override {
-    node.condition.accept(*this);
-    node.true_statement.accept(*this);
-    node.false_statement.accept(*this);
-  }
+  void visit(const IfStatementNode& node) override { __builtin_trap() /* STUB: not implemented */; }
 
-  void visit(const IncludeStatementNode&) override {}
+  void visit(const IncludeStatementNode&) override { __builtin_trap() /* STUB: not implemented */; }
 
-  void visit(const ExtendsStatementNode&) override {}
+  void visit(const ExtendsStatementNode&) override { __builtin_trap() /* STUB: not implemented */; }
 
-  void visit(const BlockStatementNode& node) override {
-    node.block.accept(*this);
-  }
+  void visit(const BlockStatementNode& node) override { __builtin_trap() /* STUB: not implemented */; }
 
-  void visit(const SetStatementNode&) override {}
+  void visit(const SetStatementNode&) override { __builtin_trap() /* STUB: not implemented */; }
 
 public:
   size_t variable_counter {0};
 
-  explicit StatisticsVisitor() {}
+  explicit StatisticsVisitor() { __builtin_trap() /* STUB: not implemented */; }
 };
 
 } // namespace inja

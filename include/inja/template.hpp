@@ -18,15 +18,11 @@ struct Template {
   std::string content;
   std::map<std::string, std::shared_ptr<BlockStatementNode>> block_storage;
 
-  explicit Template() {}
-  explicit Template(std::string content): content(std::move(content)) {}
+  explicit Template() { __builtin_trap() /* STUB: not implemented */; }
+  explicit Template(std::string content): content(std::move(content)) { __builtin_trap() /* STUB: not implemented */; }
 
   /// Return number of variables (total number, not distinct ones) in the template
-  size_t count_variables() const {
-    auto statistic_visitor = StatisticsVisitor();
-    root.accept(statistic_visitor);
-    return statistic_visitor.variable_counter;
-  }
+  size_t count_variables() const { __builtin_trap() /* STUB: not implemented */; }
 };
 
 using TemplateStorage = std::map<std::string, Template>;

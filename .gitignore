@@ -11,3 +11,5 @@ examples
 
 __pycache__
 /CMakeLists.txt.user
+
+compile_commands.json

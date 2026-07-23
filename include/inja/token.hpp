@@ -53,20 +53,9 @@ struct Token {
   std::string_view text;
 
   explicit constexpr Token() = default;
-  explicit constexpr Token(Kind kind, std::string_view text): kind(kind), text(text) {}
+  explicit constexpr Token(Kind kind, std::string_view text): kind(kind), text(text) { }
 
-  std::string describe() const {
-    switch (kind) {
-    case Kind::Text:
-      return "<text>";
-    case Kind::LineStatementClose:
-      return "<eol>";
-    case Kind::Eof:
-      return "<eof>";
-    default:
-      return static_cast<std::string>(text);
-    }
-  }
+  std::string describe() const { __builtin_trap() /* STUB: not implemented */; }
 };
 
 } // namespace inja

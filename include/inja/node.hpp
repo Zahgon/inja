@@ -63,50 +63,42 @@ public:
 
   size_t pos;
 
-  explicit AstNode(size_t pos): pos(pos) {}
-  virtual ~AstNode() {}
+  explicit AstNode(size_t pos): pos(pos) { __builtin_trap() /* STUB: not implemented */; }
+  virtual ~AstNode() { __builtin_trap() /* STUB: not implemented */; }
 };
 
 class BlockNode : public AstNode {
 public:
   std::vector<std::shared_ptr<AstNode>> nodes;
 
-  explicit BlockNode(): AstNode(0) {}
+  explicit BlockNode(): AstNode(0) { __builtin_trap() /* STUB: not implemented */; }
 
-  void accept(NodeVisitor& v) const override {
-    v.visit(*this);
-  }
+  void accept(NodeVisitor& v) const override { __builtin_trap() /* STUB: not implemented */; }
 };
 
 class TextNode : public AstNode {
 public:
   const size_t length;
 
-  explicit TextNode(size_t pos, size_t length): AstNode(pos), length(length) {}
+  explicit TextNode(size_t pos, size_t length): AstNode(pos), length(length) { __builtin_trap() /* STUB: not implemented */; }
 
-  void accept(NodeVisitor& v) const override {
-    v.visit(*this);
-  }
+  void accept(NodeVisitor& v) const override { __builtin_trap() /* STUB: not implemented */; }
 };
 
 class ExpressionNode : public AstNode {
 public:
-  explicit ExpressionNode(size_t pos): AstNode(pos) {}
+  explicit ExpressionNode(size_t pos): AstNode(pos) { __builtin_trap() /* STUB: not implemented */; }
 
-  void accept(NodeVisitor& v) const override {
-    v.visit(*this);
-  }
+  void accept(NodeVisitor& v) const override { __builtin_trap() /* STUB: not implemented */; }
 };
 
 class LiteralNode : public ExpressionNode {
 public:
   const json value;
 
-  explicit LiteralNode(std::string_view data_text, size_t pos): ExpressionNode(pos), value(json::parse(data_text)) {}
+  explicit LiteralNode(std::string_view data_text, size_t pos): ExpressionNode(pos), value(json::parse(data_text)) { __builtin_trap() /* STUB: not implemented */; }
 
-  void accept(NodeVisitor& v) const override {
-    v.visit(*this);
-  }
+  void accept(NodeVisitor& v) const override { __builtin_trap() /* STUB: not implemented */; }
 };
 
 class DataNode : public ExpressionNode {
@@ -114,22 +106,11 @@ public:
   const std::string name;
   const json::json_pointer ptr;
 
-  static std::string convert_dot_to_ptr(std::string_view ptr_name) {
-    std::string result;
-    do {
-      std::string_view part;
-      std::tie(part, ptr_name) = string_view::split(ptr_name, '.');
-      result.push_back('/');
-      result.append(part.begin(), part.end());
-    } while (!ptr_name.empty());
-    return result;
-  }
+  static std::string convert_dot_to_ptr(std::string_view ptr_name) { __builtin_trap() /* STUB: not implemented */; }
 
-  explicit DataNode(std::string_view ptr_name, size_t pos): ExpressionNode(pos), name(ptr_name), ptr(json::json_pointer(convert_dot_to_ptr(ptr_name))) {}
+  explicit DataNode(std::string_view ptr_name, size_t pos): ExpressionNode(pos), name(ptr_name), ptr(json::json_pointer(convert_dot_to_ptr(ptr_name))) { __builtin_trap() /* STUB: not implemented */; }
 
-  void accept(NodeVisitor& v) const override {
-    v.visit(*this);
-  }
+  void accept(NodeVisitor& v) const override { __builtin_trap() /* STUB: not implemented */; }
 };
 
 class FunctionNode : public ExpressionNode {
@@ -152,121 +133,25 @@ public:
   CallbackFunction callback;
 
   explicit FunctionNode(std::string_view name, size_t pos)
-      : ExpressionNode(pos), precedence(8), associativity(Associativity::Left), operation(Op::Callback), name(name), number_args(0) {}
-  explicit FunctionNode(Op operation, size_t pos): ExpressionNode(pos), operation(operation), number_args(1) {
-    switch (operation) {
-    case Op::Not: {
-      number_args = 1;
-      precedence = 4;
-      associativity = Associativity::Left;
-    } break;
-    case Op::And: {
-      number_args = 2;
-      precedence = 1;
-      associativity = Associativity::Left;
-    } break;
-    case Op::Or: {
-      number_args = 2;
-      precedence = 1;
-      associativity = Associativity::Left;
-    } break;
-    case Op::In: {
-      number_args = 2;
-      precedence = 2;
-      associativity = Associativity::Left;
-    } break;
-    case Op::Equal: {
-      number_args = 2;
-      precedence = 2;
-      associativity = Associativity::Left;
-    } break;
-    case Op::NotEqual: {
-      number_args = 2;
-      precedence = 2;
-      associativity = Associativity::Left;
-    } break;
-    case Op::Greater: {
-      number_args = 2;
-      precedence = 2;
-      associativity = Associativity::Left;
-    } break;
-    case Op::GreaterEqual: {
-      number_args = 2;
-      precedence = 2;
-      associativity = Associativity::Left;
-    } break;
-    case Op::Less: {
-      number_args = 2;
-      precedence = 2;
-      associativity = Associativity::Left;
-    } break;
-    case Op::LessEqual: {
-      number_args = 2;
-      precedence = 2;
-      associativity = Associativity::Left;
-    } break;
-    case Op::Add: {
-      number_args = 2;
-      precedence = 3;
-      associativity = Associativity::Left;
-    } break;
-    case Op::Subtract: {
-      number_args = 2;
-      precedence = 3;
-      associativity = Associativity::Left;
-    } break;
-    case Op::Multiplication: {
-      number_args = 2;
-      precedence = 4;
-      associativity = Associativity::Left;
-    } break;
-    case Op::Division: {
-      number_args = 2;
-      precedence = 4;
-      associativity = Associativity::Left;
-    } break;
-    case Op::Power: {
-      number_args = 2;
-      precedence = 5;
-      associativity = Associativity::Right;
-    } break;
-    case Op::Modulo: {
-      number_args = 2;
-      precedence = 4;
-      associativity = Associativity::Left;
-    } break;
-    case Op::AtId: {
-      number_args = 2;
-      precedence = 8;
-      associativity = Associativity::Left;
-    } break;
-    default: {
-      precedence = 1;
-      associativity = Associativity::Left;
-    }
-    }
-  }
+      : ExpressionNode(pos), precedence(8), associativity(Associativity::Left), operation(Op::Callback), name(name), number_args(0) { __builtin_trap() /* STUB: not implemented */; }
+  explicit FunctionNode(Op operation, size_t pos): ExpressionNode(pos), operation(operation), number_args(1) { __builtin_trap() /* STUB: not implemented */; }
 
-  void accept(NodeVisitor& v) const override {
-    v.visit(*this);
-  }
+  void accept(NodeVisitor& v) const override { __builtin_trap() /* STUB: not implemented */; }
 };
 
 class ExpressionListNode : public AstNode {
 public:
   std::shared_ptr<ExpressionNode> root;
 
-  explicit ExpressionListNode(): AstNode(0) {}
-  explicit ExpressionListNode(size_t pos): AstNode(pos) {}
+  explicit ExpressionListNode(): AstNode(0) { __builtin_trap() /* STUB: not implemented */; }
+  explicit ExpressionListNode(size_t pos): AstNode(pos) { __builtin_trap() /* STUB: not implemented */; }
 
-  void accept(NodeVisitor& v) const override {
-    v.visit(*this);
-  }
+  void accept(NodeVisitor& v) const override { __builtin_trap() /* STUB: not implemented */; }
 };
 
 class StatementNode : public AstNode {
 public:
-  explicit StatementNode(size_t pos): AstNode(pos) {}
+  explicit StatementNode(size_t pos): AstNode(pos) { __builtin_trap() /* STUB: not implemented */; }
 
   void accept(NodeVisitor& v) const override = 0;
 };
@@ -277,7 +162,7 @@ public:
   BlockNode body;
   BlockNode* const parent;
 
-  explicit ForStatementNode(BlockNode* const parent, size_t pos): StatementNode(pos), parent(parent) {}
+  explicit ForStatementNode(BlockNode* const parent, size_t pos): StatementNode(pos), parent(parent) { __builtin_trap() /* STUB: not implemented */; }
 
   void accept(NodeVisitor& v) const override = 0;
 };
@@ -286,11 +171,9 @@ class ForArrayStatementNode : public ForStatementNode {
 public:
   const std::string value;
 
-  explicit ForArrayStatementNode(const std::string& value, BlockNode* const parent, size_t pos): ForStatementNode(parent, pos), value(value) {}
+  explicit ForArrayStatementNode(const std::string& value, BlockNode* const parent, size_t pos): ForStatementNode(parent, pos), value(value) { __builtin_trap() /* STUB: not implemented */; }
 
-  void accept(NodeVisitor& v) const override {
-    v.visit(*this);
-  }
+  void accept(NodeVisitor& v) const override { __builtin_trap() /* STUB: not implemented */; }
 };
 
 class ForObjectStatementNode : public ForStatementNode {
@@ -299,11 +182,9 @@ public:
   const std::string value;
 
   explicit ForObjectStatementNode(const std::string& key, const std::string& value, BlockNode* const parent, size_t pos)
-      : ForStatementNode(parent, pos), key(key), value(value) {}
+      : ForStatementNode(parent, pos), key(key), value(value) { __builtin_trap() /* STUB: not implemented */; }
 
-  void accept(NodeVisitor& v) const override {
-    v.visit(*this);
-  }
+  void accept(NodeVisitor& v) const override { __builtin_trap() /* STUB: not implemented */; }
 };
 
 class IfStatementNode : public StatementNode {
@@ -316,34 +197,28 @@ public:
   const bool is_nested;
   bool has_false_statement {false};
 
-  explicit IfStatementNode(BlockNode* const parent, size_t pos): StatementNode(pos), parent(parent), is_nested(false) {}
-  explicit IfStatementNode(bool is_nested, BlockNode* const parent, size_t pos): StatementNode(pos), parent(parent), is_nested(is_nested) {}
+  explicit IfStatementNode(BlockNode* const parent, size_t pos): StatementNode(pos), parent(parent), is_nested(false) { __builtin_trap() /* STUB: not implemented */; }
+  explicit IfStatementNode(bool is_nested, BlockNode* const parent, size_t pos): StatementNode(pos), parent(parent), is_nested(is_nested) { __builtin_trap() /* STUB: not implemented */; }
 
-  void accept(NodeVisitor& v) const override {
-    v.visit(*this);
-  }
+  void accept(NodeVisitor& v) const override { __builtin_trap() /* STUB: not implemented */; }
 };
 
 class IncludeStatementNode : public StatementNode {
 public:
   const std::string file;
 
-  explicit IncludeStatementNode(const std::string& file, size_t pos): StatementNode(pos), file(file) {}
+  explicit IncludeStatementNode(const std::string& file, size_t pos): StatementNode(pos), file(file) { __builtin_trap() /* STUB: not implemented */; }
 
-  void accept(NodeVisitor& v) const override {
-    v.visit(*this);
-  }
+  void accept(NodeVisitor& v) const override { __builtin_trap() /* STUB: not implemented */; }
 };
 
 class ExtendsStatementNode : public StatementNode {
 public:
   const std::string file;
 
-  explicit ExtendsStatementNode(const std::string& file, size_t pos): StatementNode(pos), file(file) {}
+  explicit ExtendsStatementNode(const std::string& file, size_t pos): StatementNode(pos), file(file) { __builtin_trap() /* STUB: not implemented */; }
 
-  void accept(NodeVisitor& v) const override {
-    v.visit(*this);
-  }
+  void accept(NodeVisitor& v) const override { __builtin_trap() /* STUB: not implemented */; }
 };
 
 class BlockStatementNode : public StatementNode {
@@ -352,11 +227,9 @@ public:
   BlockNode block;
   BlockNode* const parent;
 
-  explicit BlockStatementNode(BlockNode* const parent, const std::string& name, size_t pos): StatementNode(pos), name(name), parent(parent) {}
+  explicit BlockStatementNode(BlockNode* const parent, const std::string& name, size_t pos): StatementNode(pos), name(name), parent(parent) { __builtin_trap() /* STUB: not implemented */; }
 
-  void accept(NodeVisitor& v) const override {
-    v.visit(*this);
-  }
+  void accept(NodeVisitor& v) const override { __builtin_trap() /* STUB: not implemented */; }
 };
 
 class SetStatementNode : public StatementNode {
@@ -364,11 +237,9 @@ public:
   const std::string key;
   ExpressionListNode expression;
 
-  explicit SetStatementNode(const std::string& key, size_t pos): StatementNode(pos), key(key) {}
+  explicit SetStatementNode(const std::string& key, size_t pos): StatementNode(pos), key(key) { __builtin_trap() /* STUB: not implemented */; }
 
-  void accept(NodeVisitor& v) const override {
-    v.visit(*this);
-  }
+  void accept(NodeVisitor& v) const override { __builtin_trap() /* STUB: not implemented */; }
 };
 
 } // namespace inja
